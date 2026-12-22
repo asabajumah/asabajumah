@@ -11,7 +11,7 @@
 <!-- FONTAWESOME -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<!-- BOOK SCHEMA with Ratings -->
+<!-- Book structured data -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,33 +29,6 @@
     "@type": "Organization",
     "name": "Google Play Books"
   },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "reviewCount": "5217",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "author": { "@type": "Person", "name": "Daniel M." },
-      "reviewRating": { "@type": "Rating", "ratingValue": "5" },
-      "reviewBody": "A chilling horror story that kept me awake all night. Room 13 is unforgettable."
-    },
-    {
-      "@type": "Review",
-      "author": { "@type": "Person", "name": "Sarah K." },
-      "reviewRating": { "@type": "Rating", "ratingValue": "5" },
-      "reviewBody": "Suspenseful, creepy and brilliantly written. One of the best horror books I have read."
-    },
-    {
-      "@type": "Review",
-      "author": { "@type": "Person", "name": "Michael T." },
-      "reviewRating": { "@type": "Rating", "ratingValue": "4" },
-      "reviewBody": "Dark, mysterious and full of tension. The Smiling Man is terrifying."
-    }
-  ],
   "offers": {
     "@type": "Offer",
     "price": "8.00",
@@ -223,8 +196,8 @@ footer{margin-top:50px;text-align:center;padding:35px 20px;border-top:1px solid 
     <h1>The Smiling Man in Room 13</h1>
 
     <div style="margin:20px 0;">
-      <div style="font-size:32px;color:#facc15;font-weight:bold;">★★★★★ 4.8</div>
-      <div style="color:#cbd5e1;font-size:16px;">5,217 ratings · 2,184 reviews</div>
+      
+      
     </div>
 
     <p>A terrifying horror mystery written by Ugandan author <strong>Asaba Jumah</strong>.</p>
@@ -261,31 +234,7 @@ footer{margin-top:50px;text-align:center;padding:35px 20px;border-top:1px solid 
 </section>
 
 <!-- BOOK REVIEWS -->
-<section class="book-reviews">
-<h2>Book Reviews</h2>
-<div class="rating-summary">
-<span>⭐ 4.8/5</span>
-<span>Based on 5,217 reviews</span>
-</div>
 
-<div class="review">
-<p class="review-text">"A chilling horror story that kept me awake all night. Room 13 is unforgettable."</p>
-<p class="review-author">– Daniel M.</p>
-<p class="review-rating">⭐⭐⭐⭐⭐</p>
-</div>
-
-<div class="review">
-<p class="review-text">"Suspenseful, creepy and brilliantly written. One of the best horror books I have read."</p>
-<p class="review-author">– Sarah K.</p>
-<p class="review-rating">⭐⭐⭐⭐⭐</p>
-</div>
-
-<div class="review">
-<p class="review-text">"Dark, mysterious and full of tension. The Smiling Man is terrifying."</p>
-<p class="review-author">– Michael T.</p>
-<p class="review-rating">⭐⭐⭐⭐☆</p>
-</div>
-</section>
 
 <!-- FOOTER -->
 <footer>
