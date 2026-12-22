@@ -60,10 +60,17 @@ button {
   padding:20px;
   border-radius:10px;
 }
+
+.theme-toggle{position:fixed;top:14px;right:14px;z-index:1000;width:auto;padding:9px 13px;border:1px solid #64748b;border-radius:6px;background:#1e293b;color:#fff;cursor:pointer}
+html[data-site-theme="light"] body{background:#f5f3ee;color:#27323b}
+html[data-site-theme="light"] .box,html[data-site-theme="light"] .post-box{background:#fff;color:#27323b;border:1px solid #dedbd3}
+html[data-site-theme="light"] input,html[data-site-theme="light"] textarea{background:#fff;color:#202a33;border:1px solid #c9c5bc}
+html[data-site-theme="light"] .theme-toggle{background:#eeeae2;color:#27323b;border-color:#c9c5bc}
 </style>
 </head>
 
 <body>
+<button class="theme-toggle" id="adminThemeToggle" type="button">☀ Light</button>
 
 <!-- LOGIN SCREEN -->
 <div class="center" id="loginBox">
@@ -94,6 +101,7 @@ button {
 </div>
 
 <script>
+(function(){const key="asabajumah-site-theme";let theme="dark";try{theme=localStorage.getItem(key)||"dark"}catch(e){}document.documentElement.dataset.siteTheme=theme;const button=document.getElementById("adminThemeToggle");function paint(){const light=document.documentElement.dataset.siteTheme==="light";button.textContent=light?"☾ Dark":"☀ Light";button.setAttribute("aria-pressed",String(light))}paint();button.addEventListener("click",()=>{const next=document.documentElement.dataset.siteTheme==="light"?"dark":"light";document.documentElement.dataset.siteTheme=next;try{localStorage.setItem(key,next)}catch(e){}paint()})})();
 const PASSWORD = "12345"; // CHANGE THIS
 
 function login(){
