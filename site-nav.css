@@ -95,3 +95,39 @@ img{border-radius:10px}
  th,td{padding:9px;font-size:14px}
  :where(.hero,.page-hero,.page-header){padding:38px 16px}
 }
+
+
+/* Persistent light/dark theme switch in the shared header */
+.site-theme-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 13px;border:1px solid #38516d;border-radius:999px;background:#13243a;color:#f8fafc;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .2s ease,border-color .2s ease}
+.site-theme-btn:hover{background:#1d3854;border-color:#38bdf8}
+.site-theme-btn:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
+#site-header .site-nav-wrap{gap:12px}
+@media(max-width:900px){.site-theme-btn{margin-left:auto;margin-right:8px;min-height:38px;padding:8px 11px}.site-menu-btn{flex:0 0 auto}}
+/* Light palette */
+html[data-site-theme="light"]{color-scheme:light}
+html[data-site-theme="light"] body{--site-bg:#f4f7fb;--site-panel:#fff;--site-line:#d8e1ec;--site-text:#172033;--site-muted:#64748b;--panel-bg:linear-gradient(145deg,#fff,#f4f7fb);--panel-border:#dce4ee;--heading-color:#172033;--body-copy:#475569;background:#f4f7fb!important;color:#172033!important}
+html[data-site-theme="light"] #site-header{background:rgba(255,255,255,.96);border-bottom-color:#dbe4ee;box-shadow:0 8px 28px rgba(15,23,42,.08)}
+html[data-site-theme="light"] .site-brand{color:#172033}
+html[data-site-theme="light"] .site-brand small{color:#64748b}
+html[data-site-theme="light"] .site-links a{color:#334155}
+html[data-site-theme="light"] .site-links a:hover,html[data-site-theme="light"] .site-links a[aria-current=page]{background:#e8f4fb;color:#0369a1}
+html[data-site-theme="light"] .site-links a.site-stream{background:#0284c7;color:#fff}
+html[data-site-theme="light"] .site-menu-btn,html[data-site-theme="light"] .site-theme-btn{background:#eef3f8;color:#172033;border-color:#cbd5e1}
+html[data-site-theme="light"] .site-links{background:#fff}
+html[data-site-theme="light"] h1,html[data-site-theme="light"] h2,html[data-site-theme="light"] h3,html[data-site-theme="light"] h4{color:#172033}
+html[data-site-theme="light"] p,html[data-site-theme="light"] li,html[data-site-theme="light"] dd{color:#475569}
+html[data-site-theme="light"] .hero,html[data-site-theme="light"] .page-hero,html[data-site-theme="light"] .page-header{background:linear-gradient(145deg,#eaf2f9,#f8fbff)!important}
+html[data-site-theme="light"] .hero p,html[data-site-theme="light"] .lead,html[data-site-theme="light"] .intro,html[data-site-theme="light"] .page-intro{color:#475569}
+html[data-site-theme="light"] :where(.card,.book-card,.film-card,.game-card,.news-card,.article-card,.post-card,.feature-card,.info-card,.policy-box,.payment-card,.payment-section,.contact-card,.profile-card,.project-card,.book-item,.movie-card,.gallery-item){background:#fff!important;border-color:#dce4ee!important;box-shadow:0 10px 26px rgba(15,23,42,.07)}
+html[data-site-theme="light"] input,html[data-site-theme="light"] select,html[data-site-theme="light"] textarea{background:#fff!important;color:#172033!important;border-color:#cbd5e1!important}
+html[data-site-theme="light"] th{background:#e8eef5;color:#172033}
+html[data-site-theme="light"] td{border-color:#dbe4ee}
+html[data-site-theme="light"] blockquote{background:#eef5fb;color:#334155}
+html[data-site-theme="light"] footer,html[data-site-theme="light"] .site-footer{background:#edf2f7;color:#64748b;border-color:#dbe4ee}
+html[data-site-theme="light"] .site-footer-brand{color:#172033}
+html[data-site-theme="light"] .site-footer-links a{color:#334155}
+html[data-site-theme="light"] .project-card h3,html[data-site-theme="light"] .profile-copy strong{color:#172033}
+html[data-site-theme="light"] .project-card p,html[data-site-theme="light"] .profile-copy small{color:#64748b}
+html[data-site-theme="light"] .project-tags span{color:#475569;border-color:#cbd5e1}
+html[data-site-theme="light"] .portfolio-note{background:#edf4fa;color:#475569}
+@media(prefers-reduced-motion:reduce){.site-theme-btn{transition:none}}
