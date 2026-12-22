@@ -1,1 +1,49 @@
 :root{--site-bg:#07111f;--site-panel:#101e31;--site-line:#22334a;--site-text:#f8fafc;--site-muted:#a8b7ca;--site-accent:#38bdf8}*{box-sizing:border-box}body{padding-top:76px!important;background:var(--site-bg)!important;color:var(--site-text)!important}body>.navbar{display:none!important}#site-header{position:fixed;inset:0 0 auto;z-index:99999;background:rgba(5,14,27,.96);border-bottom:1px solid var(--site-line);backdrop-filter:blur(16px);box-shadow:0 8px 30px #0003}.site-nav-wrap{max-width:1200px;margin:auto;min-height:74px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:22px}.site-brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.2px;white-space:nowrap}.site-brand img{width:42px;height:42px;object-fit:cover;border-radius:12px;border:1px solid #38bdf866}.site-brand span{font-size:17px}.site-brand small{display:block;color:var(--site-muted);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}.site-links{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}.site-links a{color:#d8e3f0;text-decoration:none;font-size:13px;font-weight:650;padding:10px 11px;border-radius:9px;transition:.2s}.site-links a:hover,.site-links a[aria-current=page]{background:#12304a;color:#7dd3fc}.site-links a.site-stream{background:#0284c7;color:white;padding:10px 15px}.site-menu-btn{display:none;background:#13243a;color:white;border:1px solid #29425d;border-radius:10px;padding:10px 13px;font-size:18px}.site-footer{margin-top:55px;padding:34px 20px 26px;background:#050d19;border-top:1px solid var(--site-line);text-align:center;color:var(--site-muted)}.site-footer-inner{max-width:1100px;margin:auto}.site-footer-brand{font-weight:800;color:white;font-size:18px;margin-bottom:8px}.site-footer-links{display:flex;justify-content:center;gap:9px 18px;flex-wrap:wrap;margin:18px 0}.site-footer-links a{color:#c3d4e7;text-decoration:none;font-size:13px}.site-footer-links a:hover{color:#7dd3fc}.site-footer-note{font-size:12px;line-height:1.7;color:#8496ad}@media(max-width:900px){.site-nav-wrap{min-height:66px;padding:0 15px}.site-menu-btn{display:block}.site-links{display:none;position:absolute;top:66px;left:0;right:0;background:#081525;border-bottom:1px solid var(--site-line);padding:12px 15px 18px;align-items:stretch;flex-direction:column;gap:3px}.site-links.open{display:flex}.site-links a{padding:12px 14px;font-size:14px}.site-links a.site-stream{text-align:center;margin-top:5px}.site-brand img{width:38px;height:38px}body{padding-top:68px!important}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Site-wide responsive layout and visual refinement */
+html{width:100%;max-width:100%;overflow-x:clip;scroll-padding-top:88px}
+body{width:100%;max-width:100%;min-width:0;overflow-x:clip;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;line-height:1.65;-webkit-text-size-adjust:100%}
+img,video,iframe,embed,object{max-width:100%;height:auto}
+img{vertical-align:middle}
+.container,.content,.main-content,.policy-box,.site-nav-wrap,.site-footer-inner{width:min(100% - 32px,1120px);max-width:1120px;margin-left:auto;margin-right:auto}
+.container{padding-left:0!important;padding-right:0!important}
+section,.section,.card,.post,.news-card,.payment-section,.payment-card,.policy-box{min-width:0;overflow-wrap:anywhere}
+.grid,.news-grid,.key-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}
+.hero{padding:clamp(38px,7vw,84px) max(16px,3vw)!important}
+.hero h1{font-size:clamp(2rem,5vw,3.35rem)!important;line-height:1.12;letter-spacing:-.035em}
+.hero p{max-width:680px;margin:14px auto 0;line-height:1.7}
+.container{padding-top:clamp(16px,3vw,30px)!important;padding-bottom:clamp(16px,3vw,30px)!important}
+.section{margin-bottom:clamp(26px,4vw,48px)!important}
+.section h2,.policy-box h2{font-size:clamp(1.25rem,3vw,1.75rem);line-height:1.25}
+.card,.post,.news-card,.payment-card,.payment-section,.policy-box{border:1px solid rgba(148,163,184,.16);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.card,.news-card,.post{transition:transform .2s ease,border-color .2s ease}
+.card:hover,.news-card:hover{transform:translateY(-3px);border-color:#38bdf866}
+button,a,input,select,textarea{max-width:100%}
+button,input,select,textarea{font:inherit}
+input,select,textarea{min-width:0}
+.social-icons{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.social-icons a{margin:4px!important;display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:42px}
+.viewport{width:100%;max-width:100%;overflow:hidden}
+.feed{width:max-content;max-width:none}
+.post{width:min(78vw,340px);min-width:min(78vw,260px)!important;flex:0 0 auto}
+.post img,.card img,.news-card img{display:block;width:100%;max-width:100%;object-fit:cover}
+.payment-card{width:100%;max-width:520px}
+.payment-card input,.payment-card select,.payment-button{width:100%;max-width:100%}
+.site-footer{width:100%;max-width:100%;overflow:hidden}
+.site-footer-links{row-gap:12px}
+.site-links a:focus-visible,.site-menu-btn:focus-visible,.site-footer a:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+@media(max-width:900px){.site-nav-wrap{width:100%;max-width:100%;padding-inline:16px}.site-links{max-height:calc(100dvh - 70px);overflow-y:auto}.site-brand span{font-size:15px}}
+@media(max-width:600px){
+ body{font-size:15px}
+ .container{width:calc(100% - 30px)!important;padding:18px 0!important}
+ .hero{padding:42px 16px!important}
+ .hero img{width:clamp(112px,34vw,150px)!important;height:clamp(112px,34vw,150px)!important}
+ .hero h1{font-size:clamp(1.9rem,8vw,2.5rem)!important}
+ .grid,.news-grid,.key-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .payment-section,.payment-card,.policy-box{padding:18px!important}
+ .post{width:78vw;min-width:78vw!important}
+ .site-footer{padding:28px 14px 22px}
+ .site-footer-links{gap:10px 14px}
+}
+@media(min-width:601px) and (max-width:900px){.container{width:calc(100% - 40px)!important}.grid,.news-grid,.key-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){.feed{animation:none!important}.card,.news-card,.post{transition:none!important}}
