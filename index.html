@@ -357,6 +357,17 @@ footer {
 @media(max-width:650px){.project-grid{grid-template-columns:1fr}.projects-heading{display:block}.project-card{min-height:0;padding:21px}}
 @media(prefers-reduced-motion:reduce){.project-card{transition:none}.project-card:hover{transform:none}}
 
+
+/* Editorial project imagery */
+.project-image{position:relative;display:block;width:calc(100% + 48px);height:172px;margin:-24px -24px 21px;overflow:hidden;border-radius:17px 17px 0 0;background:#111827}
+.project-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease;filter:saturate(.88)}
+.project-card:hover .project-image img{transform:scale(1.055)}
+.project-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,25,.72),rgba(5,12,25,.04) 70%)}
+.project-image-label{position:absolute;z-index:1;left:17px;bottom:14px;color:#f8fafc;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.project-card .project-topline{margin-bottom:16px}
+@media(max-width:650px){.project-image{width:calc(100% + 42px);margin:-21px -21px 19px;height:165px}}
+@media(prefers-reduced-motion:reduce){.project-image img{transition:none}.project-card:hover .project-image img{transform:none}}
+
 </style><link rel="stylesheet" href="/site-nav.css"><script defer src="/site-nav.js"></script></head><body><header id="site-header"><div class="site-nav-wrap"><a class="site-brand" href="/"><img src="/asabajumah.jpg" alt="Asaba Jumah logo"><span>ASABA JUMAH<small>Official website</small></span></a><button class="site-menu-btn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="site-links" aria-label="Main navigation"><a href="/" aria-current="page">Home</a><a href="/about.html">About</a><a href="/films.html">Films</a><a href="/books.html">Books</a><a href="/blog.html">Blog</a><a href="/news.html">News</a><a href="/gallery.html">Gallery</a><a href="/games.html">Games</a><a href="/contact.html">Contact</a><a class="site-stream" href="https://stream.asabajumah.top/" target="_blank" rel="noopener">AJ TV / Stream ↗</a></nav></div></header><!-- NAVIGATION --><div class="navbar"><a href="index.html">Home</a>
 
 <a href="films.html">Films</a>
@@ -402,7 +413,7 @@ footer {
     </div>
   </div>
   <div class="project-grid">
-    <article class="project-card">
+    <article class="project-card"><div class="project-image"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Cinema auditorium with a large screen" loading="lazy"><span class="project-image-label">Stories on screen</span></div><div class="project-image"><img src="https://images.unsplash.com/photo-1455390582262-044cdea277e?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Writer working on a manuscript at a desk" loading="lazy"><span class="project-image-label">Words &amp; imagination</span></div><div class="project-image"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Gaming setup with illuminated screens" loading="lazy"><span class="project-image-label">Play &amp; explore</span></div><div class="project-image"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Digital social platform displayed on a laptop" loading="lazy"><span class="project-image-label">Community &amp; connection</span></div>
       <div class="project-topline"><span class="project-icon"><i class="fas fa-comments"></i></span><span class="project-type">Web application</span></div>
       <h3>YouChat</h3>
       <p>A responsive React/Vite social-network MVP with interface screens for profiles, a news feed, stories, groups, pages, messaging and verification requests. Its Supabase foundation connects core account and selected feed workflows; other areas remain under development.</p>
