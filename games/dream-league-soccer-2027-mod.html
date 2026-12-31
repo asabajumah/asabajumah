@@ -186,12 +186,27 @@ h2.section{font-size:24px;margin:0 0 12px;color:#182231}h3{font-size:19px;margin
  if(!overlay)return;
  const close=overlay.querySelector('.dls-pop-close');
  const key='dls27UpdatePopupDismissed';
- function hide(){overlay.classList.remove('is-visible');overlay.setAttribute('aria-hidden','true');}
- close.addEventListener('click',hide);
- overlay.addEventListener('click',function(e){if(e.target===overlay)hide();});
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('is-visible'))hide();});
+ let timer=null;
+ function stopAndHide(){
+  if(timer!==null){window.clearTimeout(timer);timer=null;}
+  overlay.classList.remove('is-visible');
+  overlay.setAttribute('aria-hidden','true');
+  try{sessionStorage.setItem(key,'1');}catch(e){}
+ }
+ function showAndRepeat(){
+  overlay.classList.add('is-visible');
+  overlay.setAttribute('aria-hidden','false');
+  timer=window.setTimeout(function(){
+   overlay.classList.remove('is-visible');
+   overlay.setAttribute('aria-hidden','true');
+   timer=window.setTimeout(showAndRepeat,5000);
+  },5000);
+ }
+ close.addEventListener('click',stopAndHide);
+ overlay.addEventListener('click',function(e){if(e.target===overlay)stopAndHide();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('is-visible'))stopAndHide();});
  try{if(sessionStorage.getItem(key))return;}catch(e){}
- window.setTimeout(function(){overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');try{sessionStorage.setItem(key,'1');}catch(e){}},1200);
+ timer=window.setTimeout(showAndRepeat,5000);
 })();
 </script>
 </body>
