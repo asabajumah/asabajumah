@@ -185,28 +185,28 @@ h2.section{font-size:24px;margin:0 0 12px;color:#182231}h3{font-size:19px;margin
  const overlay=document.getElementById('dlsUpdatePopup');
  if(!overlay)return;
  const close=overlay.querySelector('.dls-pop-close');
- const key='dls27UpdatePopupDismissed';
  let timer=null;
- function stopAndHide(){
-  if(timer!==null){window.clearTimeout(timer);timer=null;}
+ function hide(){
   overlay.classList.remove('is-visible');
   overlay.setAttribute('aria-hidden','true');
-  try{sessionStorage.setItem(key,'1');}catch(e){}
  }
- function showAndRepeat(){
+ function show(){
   overlay.classList.add('is-visible');
   overlay.setAttribute('aria-hidden','false');
   timer=window.setTimeout(function(){
-   overlay.classList.remove('is-visible');
-   overlay.setAttribute('aria-hidden','true');
-   timer=window.setTimeout(showAndRepeat,5000);
+   hide();
+   timer=window.setTimeout(show,5000);
   },5000);
  }
- close.addEventListener('click',stopAndHide);
- overlay.addEventListener('click',function(e){if(e.target===overlay)stopAndHide();});
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('is-visible'))stopAndHide();});
- try{if(sessionStorage.getItem(key))return;}catch(e){}
- timer=window.setTimeout(showAndRepeat,5000);
+ function dismissForFiveSeconds(){
+  if(timer!==null)window.clearTimeout(timer);
+  hide();
+  timer=window.setTimeout(show,5000);
+ }
+ close.addEventListener('click',dismissForFiveSeconds);
+ overlay.addEventListener('click',function(e){if(e.target===overlay)dismissForFiveSeconds();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('is-visible'))dismissForFiveSeconds();});
+ timer=window.setTimeout(show,5000);
 })();
 </script>
 </body>
