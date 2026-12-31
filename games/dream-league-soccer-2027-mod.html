@@ -31,6 +31,23 @@ h2.section{font-size:24px;margin:0 0 12px;color:#182231}h3{font-size:19px;margin
 </style>
 
 <link rel="stylesheet" href="/site-nav.css"><script defer src="/site-nav.js"></script>
+
+<style>
+.dls-pop-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,12,24,.76);backdrop-filter:blur(5px)}
+.dls-pop-overlay.is-visible{display:flex;animation:dlsFade .25s ease}
+.dls-pop{position:relative;width:min(440px,100%);overflow:hidden;border:1px solid #f7d889;border-radius:20px;background:linear-gradient(145deg,#fff8e5,#f5c45d 58%,#e99a32);box-shadow:0 24px 80px #0008;text-align:center;padding:25px 24px 24px;color:#172338;animation:dlsRise .3s ease}
+.dls-pop:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#8d430e,#ffe9a8,#8d430e)}
+.dls-pop-close{position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:#172338;color:white;font-size:22px;line-height:1;cursor:pointer}
+.dls-pop-logo{width:100px;height:100px;object-fit:cover;border-radius:18px;border:3px solid #fff;box-shadow:0 7px 20px #60380b44;margin:7px auto 12px}
+.dls-pop-tag{display:inline-block;border-radius:99px;background:#8b3f08;color:#fff4d9;padding:5px 11px;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.dls-pop h2{font:bold 27px/1.15 Georgia,serif;margin:12px 0 8px}
+.dls-pop p{margin:0 auto 18px;max-width:330px;color:#59421f;font-size:14px;line-height:1.5}
+.dls-pop-action{display:block;padding:14px 18px;border-radius:11px;background:#10243b;color:#fff;text-decoration:none;font-weight:900;letter-spacing:.5px;box-shadow:0 5px 13px #56360d44}
+.dls-pop-action:hover{background:#1d4266}
+.dls-pop-date{display:block;margin-top:12px;font-size:11px;color:#755522}
+@keyframes dlsFade{from{opacity:0}to{opacity:1}}@keyframes dlsRise{from{transform:translateY(18px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.dls-pop-overlay.is-visible,.dls-pop{animation:none}}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -151,5 +168,31 @@ h2.section{font-size:24px;margin:0 0 12px;color:#182231}h3{font-size:19px;margin
  <footer class="foot">© <span id="year"></span> Asaba Jumah. Independent game information page. Dream League Soccer and related marks belong to their respective owners.</footer>
 </main>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+<div class="dls-pop-overlay" id="dlsUpdatePopup" aria-hidden="true">
+ <section class="dls-pop" role="dialog" aria-modal="true" aria-labelledby="dlsPopTitle">
+  <button class="dls-pop-close" type="button" aria-label="Close update announcement">×</button>
+  <img class="dls-pop-logo" src="https://www.asabajumah.top/dls27.jpg" alt="DLS 27 logo" width="100" height="100">
+  <span class="dls-pop-tag">NEW UPDATE · V.24.6</span>
+  <h2 id="dlsPopTitle">The New DLS 27 MOD Is Here!</h2>
+  <p>Discover the latest update with new features, improvements and an enhanced football experience.</p>
+  <a class="dls-pop-action" href="https://www.asabajumah.top/games/dream-league-soccer-2027-mod-premium.html">GET THE NEW UPDATE&nbsp; →</a>
+  <span class="dls-pop-date">Published December 31, 2026</span>
+ </section>
+</div>
+<script>
+(function(){
+ const overlay=document.getElementById('dlsUpdatePopup');
+ if(!overlay)return;
+ const close=overlay.querySelector('.dls-pop-close');
+ const key='dls27UpdatePopupDismissed';
+ function hide(){overlay.classList.remove('is-visible');overlay.setAttribute('aria-hidden','true');}
+ close.addEventListener('click',hide);
+ overlay.addEventListener('click',function(e){if(e.target===overlay)hide();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('is-visible'))hide();});
+ try{if(sessionStorage.getItem(key))return;}catch(e){}
+ window.setTimeout(function(){overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');try{sessionStorage.setItem(key,'1');}catch(e){}},1200);
+})();
+</script>
 </body>
 </html>
